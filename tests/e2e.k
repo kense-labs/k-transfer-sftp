@@ -21,5 +21,12 @@ fn main() {
     // 03: exact EOF offset read returns 0 bytes + eof=true
     let r3 = transfer_sftp::read_file(2, "/srv/a.bin", 100, 100, 16, 64);
     assert(r3.ok && r3.bytes_read == 0 && r3.eof);
+    // diagnostic coverage
+    assert(transfer_sftp::sftp_diagnostic(0) == "ok");
+    assert(transfer_sftp::sftp_diagnostic(1) == "invalid_handle_or_unsafe_path");
+    assert(transfer_sftp::sftp_diagnostic(2) == "invalid_read_range");
+    assert(transfer_sftp::sftp_diagnostic(3) == "read_length_exceeds_packet_limit");
+    assert(transfer_sftp::sftp_diagnostic(99) == "unknown_sftp_error");
+    assert(transfer_sftp::sftp_diagnostic(-1) == "unknown_sftp_error");
     print("E2E OK");
 }
