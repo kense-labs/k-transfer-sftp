@@ -1,6 +1,6 @@
 # k-transfer-sftp
 
-K0503 · 安全文件传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0503 · 安全文件传输 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SFTP SSH_FXP_READ 文件分块读取与路径越界防护：拦截 .. 遍历、校验句柄与偏移范围并检测短读 EOF。
 
@@ -11,7 +11,7 @@ SFTP SSH_FXP_READ 文件分块读取与路径越界防护：拦截 .. 遍历、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_sftp;`：
 
 ```sh
-k add kense-labs/k-transfer-sftp --version "^0.1.0"
+k add kense-labs/k-transfer-sftp --version "^0.1.1"
 k lock
 k audit
 ```
