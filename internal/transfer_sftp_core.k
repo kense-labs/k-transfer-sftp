@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_sftp_core;
 import std;
 
 fn safe_path(p: const u8[:]) -> bool {

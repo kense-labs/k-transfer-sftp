@@ -1,6 +1,6 @@
 namespace transfer_sftp;
 import std;
-import .internal.core;
+import .internal.transfer_sftp_core;
 
 struct SftpReadResult {
     ok:          bool = false,
@@ -26,7 +26,7 @@ fn read_file(
     req_len:   i64,
     max_pkt:   i64,
 ) -> SftpReadResult {
-    if handle_id <= 0 || !core::safe_path(path) || file_size < 0 || max_pkt < 1 {
+    if handle_id <= 0 || !transfer_sftp_core::safe_path(path) || file_size < 0 || max_pkt < 1 {
         return SftpReadResult { ok: false, rc: 1, .. };
     }
     if offset < 0 || req_len <= 0 || offset > file_size {
@@ -36,7 +36,7 @@ fn read_file(
         return SftpReadResult { ok: false, rc: 3, .. };
     }
     let rem = file_size - offset;
-    let got = core::min_i64(rem, req_len);
+    let got = transfer_sftp_core::min_i64(rem, req_len);
     let next_off = offset + got;
     return SftpReadResult {
         ok:          true,
