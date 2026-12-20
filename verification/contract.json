@@ -1,0 +1,8 @@
+{
+  "scope": "SFTP SSH_FXP_READ 文件分块读取与路径越界防护：拦截 .. 遍历、校验句柄与偏移范围并检测短读 EOF。",
+  "domain": "安全/越界路径、文件总长、读取偏移、请求长度与最大报文限额组合。",
+  "mutant": [
+    "offset > file_size",
+    "offset >= file_size"
+  ]
+}
