@@ -10,7 +10,7 @@ struct SftpReadResult {
     eof:         bool = false,
 }
 
-fn sftp_diagnostic(rc: i64) -> const u8[:] {
+inline fn sftp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_handle_or_unsafe_path"; }
     if rc == 2 { return "invalid_read_range"; }
@@ -18,7 +18,7 @@ fn sftp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_sftp_error";
 }
 
-fn read_file(
+inline fn read_file(
     handle_id: i64,
     path:      const u8[:],
     file_size: i64,
